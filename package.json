@@ -1,0 +1,57 @@
+{
+  "name": "deprisk",
+  "version": "0.2.0",
+  "description": "Dependency Risk Advisor for Node.js projects",
+  "keywords": [
+    "dependency",
+    "risk",
+    "maintenance",
+    "audit",
+    "analysis",
+    "npm",
+    "node",
+    "deprecated",
+    "alternatives",
+    "advisor",
+    "technical-debt"
+  ],
+  "homepage": "https://github.com/ravvdevv/deprisk#readme",
+  "bugs": {
+    "url": "https://github.com/ravvdevv/deprisk/issues"
+  },
+  "license": "MIT",
+  "author": "ravvdevv <ravvdevv@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ravvdevv/deprisk.git"
+  },
+  "main": "dist/index.js",
+  "bin": {
+    "deprisk": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "bun build ./src/index.ts --target node --outfile ./dist/index.js",
+    "start": "bun run src/index.ts",
+    "scan": "bun run src/index.ts scan",
+    "suggest": "bun run src/index.ts suggest",
+    "prepublishOnly": "bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.13.6",
+    "chalk": "4.1.2",
+    "commander": "^14.0.3",
+    "ora": "^9.3.0",
+    "table": "^6.9.0",
+    "zod": "^4.3.6"
+  }
+}
